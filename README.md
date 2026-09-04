@@ -9,6 +9,10 @@ The Mimamori app and voice gateway use authenticated internal HTTP APIs. This re
 - `GET /api/internal/analysis-history`
 - `POST /api/internal/call-analyses`
 - `GET|POST|PATCH /rest/v1/:allowed-resource` (private Supabase gateway)
+
+`POST /api/internal/call-analyses` は旧クライアントとの互換性のため
+`transcript` フィールドを受理しますが、本文は保存せず、構造化解析から生成した
+短い要約だけを永続化します。
 - `GET /health`
 
 For `tsunagu-mimamori`, set `SUPABASE_URL` to this service URL and set

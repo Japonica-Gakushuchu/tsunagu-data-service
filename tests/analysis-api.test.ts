@@ -34,7 +34,9 @@ describe("analysis data API", () => {
     });
     expect(response.statusCode).toBe(200);
     expect(response.json().items).toHaveLength(1);
-    expect(response.json().items[0].transcript).toBe("updated");
+    expect(response.json().items[0].transcript).toBe("判定: 普段通り");
+    expect(JSON.stringify(response.json())).not.toContain("user: hello");
+    expect(JSON.stringify(response.json())).not.toContain("updated");
     await app.close();
   });
 
@@ -45,4 +47,3 @@ describe("analysis data API", () => {
     await app.close();
   });
 });
-

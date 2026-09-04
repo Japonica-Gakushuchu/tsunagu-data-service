@@ -1,6 +1,7 @@
 import Database from "better-sqlite3";
 
 import type { StoredAnalysisInput } from "./contracts.js";
+import { buildPersistedConversationSummary } from "./persisted-conversation-summary.js";
 
 type AnalysisRow = {
   call_id: string;
@@ -55,6 +56,7 @@ export class AnalysisStore {
   }
 
   save(input: StoredAnalysisInput): void {
+    const persistedSummary = buildPersistedConversationSummary(input.analysis);
     this.#database.transaction(() => {
       this.#database.prepare("INSERT OR IGNORE INTO families(id) VALUES (?)")
         .run(input.family_id);
@@ -78,7 +80,7 @@ export class AnalysisStore {
           analysis_json=excluded.analysis_json,
           analyzed_at=excluded.analyzed_at,
           updated_at=CURRENT_TIMESTAMP
-      `).run({ ...input, analysis_json: JSON.stringify(input.analysis) });
+      `).run({ ...input, transcript: persistedSummary, analysis_json: JSON.stringify(input.analysis) });
     })();
   }
 
@@ -122,4 +124,3 @@ export class AnalysisStore {
     this.#database.close();
   }
 }
-
