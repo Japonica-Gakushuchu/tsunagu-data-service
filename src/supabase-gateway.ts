@@ -10,6 +10,7 @@ const ALLOWED_FUNCTIONS = new Set([
   "list_recent_family_conversation_context_responses", "provision_family_person",
   "read_family_care_settings_for_subject", "read_family_settings",
   "reserve_senior_engagement_call", "resolve_family_account", "resolve_family_home_target",
+  "link_family_account_by_shared_id",
   "update_family_profile", "update_family_settings",
 ]);
 
