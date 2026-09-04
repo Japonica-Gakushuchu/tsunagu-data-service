@@ -3,14 +3,14 @@ begin;
 create table public.family_care_settings (
   person_id uuid primary key,
   family_id uuid not null,
-  call_frequency text not null default '週3回'
-    check (call_frequency in ('毎日', '週5回', '週3回', '週1回')),
-  call_time_window text not null default '9:00〜11:00'
-    check (call_time_window in ('9:00〜11:00', '13:00〜15:00', '17:00〜19:00')),
+  call_frequency text not null default '騾ｱ3蝗・
+    check (call_frequency in ('豈取律', '騾ｱ5蝗・, '騾ｱ3蝗・, '騾ｱ1蝗・)),
+  call_time_window text not null default '9:00縲・1:00'
+    check (call_time_window in ('9:00縲・1:00', '13:00縲・5:00', '17:00縲・9:00')),
   call_duration_minutes smallint not null default 5
     check (call_duration_minutes in (3, 5, 10)),
-  no_answer_action text not null default '10分後に再発信'
-    check (no_answer_action in ('10分後に再発信', 'その日は再発信しない', '家族へ近況として通知')),
+  no_answer_action text not null default '10蛻・ｾ後↓蜀咲匱菫｡'
+    check (no_answer_action in ('10蛻・ｾ後↓蜀咲匱菫｡', '縺昴・譌･縺ｯ蜀咲匱菫｡縺励↑縺・, '螳ｶ譌上∈霑第ｳ√→縺励※騾夂衍')),
   speaking_speed text not null default 'normal'
     check (speaking_speed in ('slow', 'normal', 'fast')),
   personality text not null default 'good_listener'
@@ -172,11 +172,11 @@ declare
   resolved_person_id uuid;
 begin
   if target_call_frequency is not null
-    and target_call_frequency not in ('毎日', '週5回', '週3回', '週1回') then
+    and target_call_frequency not in ('豈取律', '騾ｱ5蝗・, '騾ｱ3蝗・, '騾ｱ1蝗・) then
     raise exception using errcode = 'P0001', message = 'invalid_family_settings';
   end if;
   if target_call_time_window is not null
-    and target_call_time_window not in ('9:00〜11:00', '13:00〜15:00', '17:00〜19:00') then
+    and target_call_time_window not in ('9:00縲・1:00', '13:00縲・5:00', '17:00縲・9:00') then
     raise exception using errcode = 'P0001', message = 'invalid_family_settings';
   end if;
   if target_call_duration_minutes is not null
@@ -184,7 +184,7 @@ begin
     raise exception using errcode = 'P0001', message = 'invalid_family_settings';
   end if;
   if target_no_answer_action is not null
-    and target_no_answer_action not in ('10分後に再発信', 'その日は再発信しない', '家族へ近況として通知') then
+    and target_no_answer_action not in ('10蛻・ｾ後↓蜀咲匱菫｡', '縺昴・譌･縺ｯ蜀咲匱菫｡縺励↑縺・, '螳ｶ譌上∈霑第ｳ√→縺励※騾夂衍') then
     raise exception using errcode = 'P0001', message = 'invalid_family_settings';
   end if;
   if target_speaking_speed is not null
@@ -307,3 +307,4 @@ comment on function public.read_family_settings(uuid) is
   'Service-role-only settings read resolved from the authenticated family account';
 
 commit;
+
